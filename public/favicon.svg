@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Neon purple-cyan gradient -->
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7C3AED"/>
+      <stop offset="50%" style="stop-color:#A855F7"/>
+      <stop offset="100%" style="stop-color:#00E5FF"/>
+    </linearGradient>
+    <!-- Glow filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Inner glow -->
+    <filter id="innerGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Eye gradient -->
+    <radialGradient id="eyeGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00E5FF"/>
+      <stop offset="60%" style="stop-color:#7C3AED"/>
+      <stop offset="100%" style="stop-color:#0F0F19"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background: dark hexagon -->
+  <polygon points="256,20 468,138 468,374 256,492 44,374 44,138" 
+    fill="#0A0A14" stroke="url(#neonGrad)" stroke-width="6" filter="url(#glow)"/>
+  
+  <!-- Inner hexagon frame -->
+  <polygon points="256,50 438,153 438,359 256,462 74,359 74,153" 
+    fill="none" stroke="#7C3AED" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Anime eye — the centerpiece -->
+  <!-- Outer eye shape (almond) -->
+  <path d="M 130 256 Q 256 140 382 256 Q 256 372 130 256 Z" 
+    fill="none" stroke="url(#neonGrad)" stroke-width="4" filter="url(#glow)"/>
+  
+  <!-- Iris -->
+  <circle cx="256" cy="256" r="72" fill="url(#eyeGrad)" filter="url(#innerGlow)"/>
+  
+  <!-- Pupil -->
+  <circle cx="256" cy="256" r="28" fill="#0F0F19"/>
+  
+  <!-- Pupil inner glow -->
+  <circle cx="256" cy="256" r="28" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
+  
+  <!-- Anime eye shine (top-right highlight) -->
+  <circle cx="278" cy="234" r="14" fill="white" opacity="0.9"/>
+  <circle cx="240" cy="268" r="7" fill="white" opacity="0.5"/>
+
+  <!-- Iris ring details -->
+  <circle cx="256" cy="256" r="52" fill="none" stroke="#A855F7" stroke-width="1" opacity="0.5"/>
+  <circle cx="256" cy="256" r="62" fill="none" stroke="#00E5FF" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Film strip marks (director motif) — left -->
+  <rect x="95" y="220" width="18" height="10" rx="2" fill="#7C3AED" opacity="0.6"/>
+  <rect x="95" y="240" width="18" height="10" rx="2" fill="#7C3AED" opacity="0.6"/>
+  <rect x="95" y="260" width="18" height="10" rx="2" fill="#7C3AED" opacity="0.6"/>
+  <rect x="95" y="280" width="18" height="10" rx="2" fill="#7C3AED" opacity="0.6"/>
+
+  <!-- Film strip marks — right -->
+  <rect x="399" y="220" width="18" height="10" rx="2" fill="#00E5FF" opacity="0.6"/>
+  <rect x="399" y="240" width="18" height="10" rx="2" fill="#00E5FF" opacity="0.6"/>
+  <rect x="399" y="260" width="18" height="10" rx="2" fill="#00E5FF" opacity="0.6"/>
+  <rect x="399" y="280" width="18" height="10" rx="2" fill="#00E5FF" opacity="0.6"/>
+
+  <!-- Crosshair / director viewfinder lines -->
+  <line x1="256" y1="140" x2="256" y2="190" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+  <line x1="256" y1="322" x2="256" y2="372" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+  <line x1="140" y1="256" x2="175" y2="256" stroke="#7C3AED" stroke-width="1" opacity="0.4"/>
+  <line x1="337" y1="256" x2="372" y2="256" stroke="#7C3AED" stroke-width="1" opacity="0.4"/>
+
+  <!-- Corner brackets (viewfinder) -->
+  <!-- Top-left -->
+  <path d="M 130 170 L 130 145 L 155 145" fill="none" stroke="#7C3AED" stroke-width="2.5" opacity="0.7"/>
+  <!-- Top-right -->
+  <path d="M 382 170 L 382 145 L 357 145" fill="none" stroke="#00E5FF" stroke-width="2.5" opacity="0.7"/>
+  <!-- Bottom-left -->
+  <path d="M 130 342 L 130 367 L 155 367" fill="none" stroke="#00E5FF" stroke-width="2.5" opacity="0.7"/>
+  <!-- Bottom-right -->
+  <path d="M 382 342 L 382 367 L 357 367" fill="none" stroke="#7C3AED" stroke-width="2.5" opacity="0.7"/>
+
+  <!-- "AD" text (Anime Director) — small, bottom -->
+  <text x="256" y="430" text-anchor="middle" font-family="monospace" font-weight="bold" 
+    font-size="36" fill="url(#neonGrad)" letter-spacing="8" filter="url(#innerGlow)">AD</text>
+</svg>
